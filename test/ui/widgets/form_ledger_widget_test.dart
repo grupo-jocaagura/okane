@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:okane/app/env.dart';
+import 'package:okane/ui/ui_constants.dart';
 import 'package:okane/ui/widgets/amount_magnifier_widget.dart';
 import 'package:okane/ui/widgets/forms/form_ledger_widget.dart';
 import 'package:okane/ui/widgets/virtual_amount_keyboard_widget.dart';
@@ -47,6 +48,29 @@ void main() {
 
       await tester.pump();
     }
+  }
+
+  for (final bool isIncome in <bool>[true, false]) {
+    final String label = isIncome ? kIncomeCategory : kExpenseCategory;
+
+    testWidgets('$label preserves spaces between keystrokes', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(buildSubject(isIncome: isIncome));
+
+      final Finder field = find.widgetWithText(TextField, label);
+      final TextEditingController controller = tester
+          .widget<TextField>(field)
+          .controller!;
+      const String category = 'servicios publicos';
+
+      for (final String character in category.split('')) {
+        await tester.enterText(field, controller.text + character);
+        await tester.pumpAndSettle();
+      }
+
+      expect(controller.text, category);
+    });
   }
 
   testWidgets('opens controlled amount editor when amount is tapped', (
