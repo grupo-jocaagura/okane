@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'painters/pie_painter.dart';
 
@@ -20,6 +20,7 @@ class PieChartWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: PiePainter(
+        labelStyle: Theme.of(context).textTheme.bodySmall!,
         totals: totals,
         colors: colors,
         centerLabel: centerLabel,

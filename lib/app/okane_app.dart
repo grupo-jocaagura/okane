@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../ui/theme/global_theme.dart';
 
 /// OkaneApp: shell de aplicación que inyecta tipografía y esquemas de color.
 ///
@@ -17,12 +18,6 @@ import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
 ///     // Opcional: forzar esquemas si aún no los persistes como overrides:
 ///     lightScheme: lightColorScheme, // tus esquemas del mensaje anterior
 ///     darkScheme: darkColorScheme,
-///     // Opcional: usar tipografía propia (por defecto usa Roboto)
-///     baseTextThemeBuilder: (ColorScheme scheme, double textScale) {
-///       return GoogleFonts.robotoTextTheme()
-///         .apply(displayColor: scheme.onSurface, bodyColor: scheme.onSurface)
-///         .apply(fontSizeFactor: textScale);
-///     },
 ///   ),
 /// );
 /// ```
@@ -87,7 +82,8 @@ class OkaneApp extends StatelessWidget {
   final ColorScheme? lightScheme;
   final ColorScheme? darkScheme;
 
-  /// Builder opcional para la tipografía base (por defecto: Roboto + onSurface + escala).
+  /// Construye la tipografía base con escala 1.0. [BuildThemeData] aplica
+  /// la escala del usuario tanto al tema predeterminado como al personalizado.
   final TextTheme Function(ColorScheme scheme, double textScale)?
   baseTextThemeBuilder;
 
@@ -177,16 +173,8 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
     super.dispose();
   }
 
-  TextTheme _resolveBaseTextTheme(ColorScheme scheme, double textScale) {
-    final TextTheme Function(ColorScheme, double)? b =
-        widget.baseTextThemeBuilder;
-    if (b != null) {
-      return b(scheme, textScale);
-    }
-    // Default: Roboto + colores del esquema + escala.
-    return GoogleFonts.robotoTextTheme()
-        .apply(displayColor: scheme.onSurface, bodyColor: scheme.onSurface)
-        .apply(fontSizeFactor: textScale);
+  TextTheme _resolveBaseTextTheme(ColorScheme scheme) {
+    return (widget.baseTextThemeBuilder ?? okaneTextTheme)(scheme, 1.0);
   }
 
   @override
@@ -250,14 +238,8 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
         final ColorScheme lightScheme = schemeFor(ThemeMode.light);
         final ColorScheme darkScheme = schemeFor(ThemeMode.dark);
 
-        final TextTheme lightBase = _resolveBaseTextTheme(
-          lightScheme,
-          s.textScale,
-        );
-        final TextTheme darkBase = _resolveBaseTextTheme(
-          darkScheme,
-          s.textScale,
-        );
+        final TextTheme lightBase = _resolveBaseTextTheme(lightScheme);
+        final TextTheme darkBase = _resolveBaseTextTheme(darkScheme);
 
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
@@ -265,7 +247,10 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
           routeInformationParser: _parser,
           routeInformationProvider: _routeInfoProvider,
           restorationScopeId: 'app',
-          // ¡Clave!: pasar baseTextTheme ya resuelto (Roboto por defecto).
+          builder: (BuildContext context, Widget? child) {
+            am.responsive.setSizeFromContext(context);
+            return child!;
+          },
           theme: const BuildThemeData().fromState(
             s.copyWith(mode: ThemeMode.light),
             baseTextTheme: lightBase,

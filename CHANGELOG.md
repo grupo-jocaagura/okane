@@ -14,6 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+- Migrated the app and widget tests to `material_ui` with Jocaagura Archetype
+  5.4 and `text_responsive` 1.3. Okane now requires Flutter 3.50 or later.
+- Updated the Android build for Flutter 3.50 with Gradle 9.5, Android Gradle
+  Plugin 9.3.1, built-in Kotlin and Java 17.
+- Registered the bundled Roboto fonts directly and applied the Jocaagura
+  text scale once across light and dark themes.
+- Used Material theme typography for chart labels and the app's injected
+  Jocaagura manager for all screens.
+
+### Fixed
+
+- Applied the Jocaagura text scale once to custom typography and allowed the
+  movement totals and footer to grow with larger text (#54).
+- Allowed long category totals to wrap in the report legend.
+- Initialized Jocaagura's responsive layout so notifications have room to
+  display their message.
+
 ## [1.13.0] - 2026-09-10
 
 ### Added

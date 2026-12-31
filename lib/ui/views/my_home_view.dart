@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../blocs/bloc_user_ledger.dart';
-import '../../config.dart';
 import '../ui_constants.dart';
 import '../widgets/balance_widget.dart';
 import '../widgets/circle_avatar_widget.dart';
@@ -24,7 +23,7 @@ class MyHomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final BlocUserLedger blocUserLedger = appManager
+    final BlocUserLedger blocUserLedger = context.appManager
         .requireModuleByKey<BlocUserLedger>(BlocUserLedger.name);
 
     context.appManager.mainMenu.addMainMenuOption(

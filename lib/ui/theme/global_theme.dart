@@ -1,4 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+TextTheme okaneTextTheme(ColorScheme scheme, double textScale) {
+  return Typography.englishLike2021.apply(
+    fontFamily: 'Roboto',
+    displayColor: scheme.onSurface,
+    bodyColor: scheme.onSurface,
+    fontSizeFactor: textScale,
+  );
+}
 
 const Color seed = Color(0xff8e4d2f);
 

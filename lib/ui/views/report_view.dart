@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../blocs/bloc_user_ledger.dart';
-import '../../config.dart';
 import '../ui_constants.dart';
 import '../utils/okane_formatter.dart';
 import '../widgets/bars_chart_widget.dart';
@@ -29,9 +28,9 @@ class _ReportViewState extends State<ReportView> {
   );
 
   @override
-  void initState() {
-    super.initState();
-    final BlocUserLedger ledgerModel = appManager
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final BlocUserLedger ledgerModel = context.appManager
         .requireModuleByKey<BlocUserLedger>(BlocUserLedger.name);
     final ModelGraph bars = _buildMonthlyExpensesGraph(ledgerModel.userLedger);
     _barsBloc.value = bars;
@@ -55,7 +54,7 @@ class _ReportViewState extends State<ReportView> {
 
   @override
   Widget build(BuildContext context) {
-    final BlocUserLedger ledgerBloc = appManager
+    final BlocUserLedger ledgerBloc = context.appManager
         .requireModuleByKey<BlocUserLedger>(BlocUserLedger.name);
     return OkanePageBuilder(
       page: StreamBuilder<LedgerModel>(
