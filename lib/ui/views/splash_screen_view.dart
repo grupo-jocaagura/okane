@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
-import 'package:text_responsive/text_responsive.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../blocs/bloc_user_ledger.dart';
-import '../../config.dart';
 import '../widgets/okane_page_builder.dart';
 import 'my_home_view.dart';
 
@@ -30,7 +28,8 @@ class _SplashScreenViewState extends State<SplashScreenView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _onboarding = context.appManager.onboarding;
+    final AbstractAppManager appManager = context.appManager;
+    _onboarding = appManager.onboarding;
 
     if (_configured) {
       return;

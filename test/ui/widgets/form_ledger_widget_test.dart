@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:okane/app/env.dart';
 import 'package:okane/ui/ui_constants.dart';
 import 'package:okane/ui/widgets/amount_magnifier_widget.dart';
