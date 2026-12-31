@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: ${{ inputs.environment }}
+    env:
+      ANDROID_BUILD_FLUTTER_VERSION: '3.50.4'
 
     steps:
       # -----------------------------------------------------------------------
@@ -258,12 +260,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Flutter 3.47.0
+      - name: Set up Flutter ${{ env.ANDROID_BUILD_FLUTTER_VERSION }}
         if: steps.version.outputs.state == 'ANDROID_VERSION_RESOLVED'
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.47.0'
+          flutter-version: ${{ env.ANDROID_BUILD_FLUTTER_VERSION }}
           cache: true
 
       - name: Resolve Flutter dependencies
@@ -1156,10 +1158,11 @@ jobs:
               jq -r '.frameworkVersion // empty'
           )"
 
-          if [[ "$flutter_toolchain_version" != "3.47.0" ]]; then
+          if [[ -z "$flutter_toolchain_version" ||
+                "$flutter_toolchain_version" != "$ANDROID_BUILD_FLUTTER_VERSION" ]]; then
             fail \
               "ANDROID_PROVENANCE_INVALID" \
-              "Resolved Flutter toolchain is not the canonical 3.47.0 toolchain."
+              "Expected Flutter ${ANDROID_BUILD_FLUTTER_VERSION}, resolved ${flutter_toolchain_version:-unknown}."
           fi
 
           java_version="$(
