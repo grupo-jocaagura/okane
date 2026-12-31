@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Income and expense forms now preserve spaces while typing category names.
+  Only leading and trailing spaces are removed when saving (#52).
+
 ## [1.13.0] - 2026-09-10
 
 ### Added
