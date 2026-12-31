@@ -82,7 +82,8 @@ class OkaneApp extends StatelessWidget {
   final ColorScheme? lightScheme;
   final ColorScheme? darkScheme;
 
-  /// Builder opcional para la tipografía base (por defecto: Roboto + onSurface + escala).
+  /// Construye la tipografía base con escala 1.0. [BuildThemeData] aplica
+  /// la escala del usuario tanto al tema predeterminado como al personalizado.
   final TextTheme Function(ColorScheme scheme, double textScale)?
   baseTextThemeBuilder;
 
@@ -172,10 +173,8 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
     super.dispose();
   }
 
-  TextTheme _resolveBaseTextTheme(ColorScheme scheme, double textScale) {
-    // BuildThemeData applies the Jocaagura text scale to the base theme.
-    return widget.baseTextThemeBuilder?.call(scheme, textScale) ??
-        okaneTextTheme(scheme, 1.0);
+  TextTheme _resolveBaseTextTheme(ColorScheme scheme) {
+    return (widget.baseTextThemeBuilder ?? okaneTextTheme)(scheme, 1.0);
   }
 
   @override
@@ -239,14 +238,8 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
         final ColorScheme lightScheme = schemeFor(ThemeMode.light);
         final ColorScheme darkScheme = schemeFor(ThemeMode.dark);
 
-        final TextTheme lightBase = _resolveBaseTextTheme(
-          lightScheme,
-          s.textScale,
-        );
-        final TextTheme darkBase = _resolveBaseTextTheme(
-          darkScheme,
-          s.textScale,
-        );
+        final TextTheme lightBase = _resolveBaseTextTheme(lightScheme);
+        final TextTheme darkBase = _resolveBaseTextTheme(darkScheme);
 
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,

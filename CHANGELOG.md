@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Applied the Jocaagura text scale once to custom typography and allowed the
+  movement totals and footer to grow with larger text (#54).
 - Allowed long category totals to wrap in the report legend.
 - Initialized Jocaagura's responsive layout so notifications have room to
   display their message.

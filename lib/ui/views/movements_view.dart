@@ -33,10 +33,11 @@ class MovementsView extends StatelessWidget {
           ),
           defaultSeparatorHeightWidget,
           Expanded(child: ListOfMovementsWidget(ledgerModel: bloc.userLedger)),
-          SizedBox(
+          Container(
             width: 312,
-            height: 48,
+            constraints: const BoxConstraints(minHeight: 48),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Icon(
                   Icons.change_history,

@@ -13,10 +13,11 @@ class InnerResumeMovementsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: 143.0,
-      height: 48,
+      constraints: const BoxConstraints(minHeight: 48),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           InlineTextWidget(
