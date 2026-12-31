@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Android BUILD now installs Flutter 3.50.4 and checks the same SDK version
+  when verifying artifact provenance (#57).
+
 ## [1.13.1] - 2026-12-31
 
 ### Changed
