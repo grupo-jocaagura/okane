@@ -117,7 +117,8 @@ class BlocIncomeForm extends BlocModule {
     final String? error = q.isEmpty
         ? 'Selecciona o escribe una categoría'
         : null;
-    _category.value = FieldState(q, errorText: error, suggestions: filtered);
+    // El espacio final puede ser el inicio de la siguiente palabra.
+    _category.value = FieldState(raw, errorText: error, suggestions: filtered);
   }
 
   // Atajo para formatear el monto en UI (opcional)
@@ -146,12 +147,13 @@ class BlocIncomeForm extends BlocModule {
     }
 
     final int amountInt = int.parse(amount.value);
+    final String categoryName = category.value.trim();
 
     final FinancialMovementModel movement = FinancialMovementModel(
       amount: amountInt,
-      category: category.value,
+      category: categoryName,
       createdAt: DateTime.now(),
-      concept: category.value,
+      concept: categoryName,
       id: '',
       date: DateTime.now(),
     );

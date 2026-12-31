@@ -1,10 +1,11 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BarsPainter extends CustomPainter {
-  BarsPainter({required this.graph});
+  BarsPainter({required this.graph, required this.labelStyle});
+  final TextStyle labelStyle;
   final ModelGraph graph;
 
   @override
@@ -72,10 +73,7 @@ class BarsPainter extends CustomPainter {
       );
 
       // Label de mes (debajo)
-      tp.text = TextSpan(
-        text: p.label,
-        style: const TextStyle(fontSize: 10, color: Colors.black87),
-      );
+      tp.text = TextSpan(text: p.label, style: labelStyle);
       tp.layout(maxWidth: band);
       tp.paint(canvas, Offset(cx - tp.width / 2, plot.bottom + 8));
     }
@@ -90,10 +88,7 @@ class BarsPainter extends CustomPainter {
       final double yy = sy(v);
       canvas.drawLine(Offset(plot.left - 4, yy), Offset(plot.left, yy), axis);
 
-      ty.text = TextSpan(
-        text: _fmtShortCop(v),
-        style: const TextStyle(fontSize: 10, color: Colors.black87),
-      );
+      ty.text = TextSpan(text: _fmtShortCop(v), style: labelStyle);
       ty.layout();
       ty.paint(canvas, Offset(plot.left - 6 - ty.width, yy - ty.height / 2));
     }
@@ -101,7 +96,7 @@ class BarsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant BarsPainter oldDelegate) =>
-      oldDelegate.graph != graph;
+      oldDelegate.graph != graph || oldDelegate.labelStyle != labelStyle;
 
   String _fmtShortCop(double v) {
     if (v >= 1e6) {

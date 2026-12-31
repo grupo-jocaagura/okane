@@ -40,12 +40,12 @@ void main() {
     categorizedLedger = LedgerModel(
       nameOfLedger: 'test',
       incomeLedger: <FinancialMovementModel>[
-        movement(id: 'income-1', amount: 2000000, category: 'Salario'),
+        movement(id: 'income-1', amount: 2000000, category: 'Salario mensual'),
         movement(id: 'income-2', amount: 500000, category: 'Freelance'),
       ],
       expenseLedger: <FinancialMovementModel>[
         movement(id: 'expense-1', amount: 1200000, category: 'Arriendo'),
-        movement(id: 'expense-2', amount: 300000, category: 'Mercado'),
+        movement(id: 'expense-2', amount: 300000, category: 'Mercado semanal'),
       ],
     );
 
@@ -130,26 +130,31 @@ void main() {
   });
 
   group('category', () {
-    test('trims category', () {
+    test('preserves the original text while editing', () {
       bloc.onCategoryChangedAttempt('  Salario  ');
 
-      expect(bloc.category.value, 'Salario');
+      expect(bloc.category.value, '  Salario  ');
       expect(bloc.category.errorText, isNull);
     });
 
-    test('empty category is invalid', () {
+    test('rejects whitespace-only categories on submit', () async {
+      bloc.onAmountChangedAttempt('100');
       bloc.onCategoryChangedAttempt('   ');
 
-      expect(bloc.category.value, isEmpty);
+      expect(bloc.category.value, '   ');
       expect(bloc.category.errorText, isNotNull);
+      expect(bloc.isValid, isFalse);
+      expect((await bloc.submit()).isLeft, isTrue);
+      verifyNever(() => ledger.addIncome(any()));
+      verifyNever(() => ledger.addExpense(any()));
     });
 
     test('suggests matching income categories', () {
       bloc.updateBaseCategories();
 
-      bloc.onCategoryChangedAttempt('free');
+      bloc.onCategoryChangedAttempt('salario m');
 
-      expect(bloc.category.suggestions, <String>['Freelance']);
+      expect(bloc.category.suggestions, <String>['Salario mensual']);
     });
 
     test('uses expense categories when isIncome is false', () {
@@ -160,9 +165,9 @@ void main() {
       addTearDown(expenseBloc.dispose);
 
       expenseBloc.updateBaseCategories();
-      expenseBloc.onCategoryChangedAttempt('arr');
+      expenseBloc.onCategoryChangedAttempt('mercado s');
 
-      expect(expenseBloc.category.suggestions, <String>['Arriendo']);
+      expect(expenseBloc.category.suggestions, <String>['Mercado semanal']);
     });
   });
 
@@ -202,13 +207,13 @@ void main() {
       verifyNever(() => ledger.addExpense(any()));
     });
 
-    test('submits income using canonical integer amount', () async {
+    test('submits income with integer amount and trimmed category', () async {
       when(() => ledger.addIncome(any())).thenAnswer(
         (_) async => Right<ErrorItem, LedgerModel>(categorizedLedger),
       );
 
       bloc.onAmountChangedAttempt(r'$ 128.500');
-      bloc.onCategoryChangedAttempt('Salario');
+      bloc.onCategoryChangedAttempt('  Salario mensual  ');
 
       final Either<ErrorItem, LedgerModel> result = await bloc.submit();
 
@@ -219,13 +224,13 @@ void main() {
               as FinancialMovementModel;
 
       expect(captured.amount, 128500);
-      expect(captured.category, 'Salario');
-      expect(captured.concept, 'Salario');
+      expect(captured.category, 'Salario mensual');
+      expect(captured.concept, 'Salario mensual');
 
       verifyNever(() => ledger.addExpense(any()));
     });
 
-    test('submits expense through addExpense', () async {
+    test('submits expense trimming only the outer spaces', () async {
       final BlocIncomeForm expenseBloc = BlocIncomeForm(
         ledger,
         isIncome: false,
@@ -237,7 +242,7 @@ void main() {
       );
 
       expenseBloc.onAmountChangedAttempt('85000');
-      expenseBloc.onCategoryChangedAttempt('Mercado');
+      expenseBloc.onCategoryChangedAttempt('  servicios  publicos  ');
 
       final Either<ErrorItem, LedgerModel> result = await expenseBloc.submit();
 
@@ -248,7 +253,8 @@ void main() {
               as FinancialMovementModel;
 
       expect(captured.amount, 85000);
-      expect(captured.category, 'Mercado');
+      expect(captured.category, 'servicios  publicos');
+      expect(captured.concept, 'servicios  publicos');
 
       verifyNever(() => ledger.addIncome(any()));
     });

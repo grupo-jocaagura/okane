@@ -14,6 +14,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.13.1] - 2026-12-31
+
+### Changed
+
+- Migrated the app and widget tests to `material_ui`, Jocaagura Archetype 5.4
+  and `text_responsive` 1.3. Okane now requires Flutter 3.50 or later (#54).
+- Updated the Android build to use Gradle 9.5, Android Gradle Plugin 9.3.1,
+  built-in Kotlin and Java 17.
+- Registered the bundled Roboto fonts directly, applied Material typography
+  to chart labels and used the same Jocaagura app manager across screens.
+
+### Fixed
+
+- Income and expense forms now preserve spaces as you type category names.
+  Saving removes only leading and trailing spaces (#52).
+- Fixed double text scaling in light and dark themes. Movement totals and
+  the footer now expand to fit larger text (#54).
+- Long category totals now wrap in the report legend.
+- Initialized the responsive layout so notifications have enough space to
+  display their messages.
+
 ## [1.13.0] - 2026-09-10
 
 ### Added
