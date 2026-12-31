@@ -43,6 +43,12 @@ El diseño interactivo de la aplicación está disponible en [Figma](https://www
 ---
 
 ## Dependencias
+
+Usa Flutter 3.50 o posterior con su SDK de Dart (3.14 o posterior).
+Para Android, usa JDK 17 y el wrapper de Gradle del proyecto.
+Okane y Jocaagura comparten los tipos de `package:material_ui/material_ui.dart`.
+Las variantes de Roboto se cargan desde `assets/google-fonts/` sin conexión.
+
 El proyecto utiliza los siguientes paquetes desarrollados por **Jocaagura**:
 
 ### 1. **[jocaagura_domain](https://github.com/jocaagura/jocaagura_domain/blob/master/README.md)**

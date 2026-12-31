@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PiePainter extends CustomPainter {
   PiePainter({
+    required this.labelStyle,
     required this.totals,
     required this.colors,
     this.centerLabel,
     this.centerValue,
   });
 
+  final TextStyle labelStyle;
   final Map<String, double> totals;
   final Map<String, Color> colors;
   final String? centerLabel;
@@ -52,7 +54,7 @@ class PiePainter extends CustomPainter {
     if (centerLabel != null && centerLabel!.isNotEmpty) {
       tp1.text = TextSpan(
         text: centerLabel,
-        style: const TextStyle(fontSize: 12, color: Colors.black87),
+        style: labelStyle.copyWith(color: Colors.black87),
       );
       tp1.layout(maxWidth: r * 1.6);
       tp1.paint(canvas, Offset(c.dx - tp1.width / 2, c.dy - tp1.height - 2));
@@ -64,7 +66,7 @@ class PiePainter extends CustomPainter {
         textAlign: TextAlign.center,
         text: TextSpan(
           text: centerValue,
-          style: const TextStyle(
+          style: labelStyle.copyWith(
             fontSize: 14,
             fontWeight: FontWeight.w700,
             color: Colors.black,
@@ -77,6 +79,6 @@ class PiePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant PiePainter oldDelegate) {
-    return oldDelegate.totals != totals;
+    return oldDelegate.totals != totals || oldDelegate.labelStyle != labelStyle;
   }
 }

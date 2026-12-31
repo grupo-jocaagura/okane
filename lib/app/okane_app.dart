@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../ui/theme/global_theme.dart';
 
 /// OkaneApp: shell de aplicación que inyecta tipografía y esquemas de color.
 ///
@@ -17,12 +18,6 @@ import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
 ///     // Opcional: forzar esquemas si aún no los persistes como overrides:
 ///     lightScheme: lightColorScheme, // tus esquemas del mensaje anterior
 ///     darkScheme: darkColorScheme,
-///     // Opcional: usar tipografía propia (por defecto usa Roboto)
-///     baseTextThemeBuilder: (ColorScheme scheme, double textScale) {
-///       return GoogleFonts.robotoTextTheme()
-///         .apply(displayColor: scheme.onSurface, bodyColor: scheme.onSurface)
-///         .apply(fontSizeFactor: textScale);
-///     },
 ///   ),
 /// );
 /// ```
@@ -178,15 +173,9 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
   }
 
   TextTheme _resolveBaseTextTheme(ColorScheme scheme, double textScale) {
-    final TextTheme Function(ColorScheme, double)? b =
-        widget.baseTextThemeBuilder;
-    if (b != null) {
-      return b(scheme, textScale);
-    }
-    // Default: Roboto + colores del esquema + escala.
-    return GoogleFonts.robotoTextTheme()
-        .apply(displayColor: scheme.onSurface, bodyColor: scheme.onSurface)
-        .apply(fontSizeFactor: textScale);
+    // BuildThemeData applies the Jocaagura text scale to the base theme.
+    return widget.baseTextThemeBuilder?.call(scheme, textScale) ??
+        okaneTextTheme(scheme, 1.0);
   }
 
   @override
@@ -265,7 +254,10 @@ class _OkaneAppShellState extends State<_OkaneAppShell>
           routeInformationParser: _parser,
           routeInformationProvider: _routeInfoProvider,
           restorationScopeId: 'app',
-          // ¡Clave!: pasar baseTextTheme ya resuelto (Roboto por defecto).
+          builder: (BuildContext context, Widget? child) {
+            am.responsive.setSizeFromContext(context);
+            return child!;
+          },
           theme: const BuildThemeData().fromState(
             s.copyWith(mode: ThemeMode.light),
             baseTextTheme: lightBase,

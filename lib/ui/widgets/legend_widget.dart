@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/okane_formatter.dart';
 
@@ -28,7 +28,11 @@ class LegendWidget extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Text('$c (${OkaneFormatter.moneyFormatter(totals[c] ?? 0)})'),
+              Flexible(
+                child: Text(
+                  '$c (${OkaneFormatter.moneyFormatter(totals[c] ?? 0)})',
+                ),
+              ),
             ],
           ),
       ],

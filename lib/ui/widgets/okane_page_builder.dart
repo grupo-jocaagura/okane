@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../config.dart';
 import 'wavy_header_widget.dart';
 
 class OkanePageBuilder extends StatelessWidget {
@@ -15,6 +14,7 @@ class OkanePageBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AbstractAppManager appManager = context.appManager;
     return StreamBuilder<String>(
       stream: appManager.loading.loadingMsgStream,
       builder: (_, __) {
@@ -34,8 +34,8 @@ class OkanePageBuilder extends StatelessWidget {
                   left: 0,
                   right: 0,
                   child: MySnackBarWidget.fromStringStream(
-                    responsive: context.appManager.responsive,
-                    toastStream: context.appManager.notifications.textStream,
+                    responsive: appManager.responsive,
+                    toastStream: appManager.notifications.textStream,
                   ),
                 ),
               ],

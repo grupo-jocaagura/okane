@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:text_responsive/text_responsive.dart';
 
 class InnerResumeMovementsWidget extends StatelessWidget {

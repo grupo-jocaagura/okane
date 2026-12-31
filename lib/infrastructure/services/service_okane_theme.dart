@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:jocaaguraarchetype/jocaaguraarchetype.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../ui/theme/global_theme.dart';
 
 /// Servicio de temas de Okane.
 ///
@@ -63,9 +64,7 @@ class ServiceOkaneTheme extends ServiceTheme {
     }
 
     // 3) Roboto + escala y colores del esquema
-    final TextTheme baseRoboto = GoogleFonts.robotoTextTheme()
-        .apply(displayColor: scheme.onSurface, bodyColor: scheme.onSurface)
-        .apply(fontSizeFactor: state.textScale);
+    final TextTheme baseRoboto = okaneTextTheme(scheme, state.textScale);
 
     // 4) ThemeData final (M3 según state)
     return ThemeData(

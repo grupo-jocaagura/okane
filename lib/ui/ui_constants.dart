@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String kIconPath = 'assets/imagotipo.png';
 const String kMonthIncomeLabel = 'Ingresos mes';
